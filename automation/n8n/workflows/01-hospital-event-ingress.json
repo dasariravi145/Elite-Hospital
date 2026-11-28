@@ -1,0 +1,180 @@
+{
+  "name": "01 - Elite Hospital Event Ingress",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "elite-hospital-event-ingress",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "eh-ingress-webhook",
+      "name": "Hospital Event Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "elite-hospital-event-ingress"
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst secret = $env.N8N_CALLBACK_SIGNING_SECRET || '';\nif (!secret || secret.length < 16) {\n  throw new Error('N8N_CALLBACK_SIGNING_SECRET not configured');\n}\nconst headers = $input.first().json.headers || {};\nconst sig = (headers['x-eh-signature'] || '').toLowerCase();\nconst ts = String(headers['x-eh-timestamp'] || '');\nconst nonce = String(headers['x-eh-nonce'] || '');\nconst body = $input.first().json.body || {};\nconst nowSec = Math.floor(Date.now() / 1000);\nif (!sig || !ts || !nonce || Math.abs(nowSec - Number(ts)) > 300) {\n  throw new Error('Invalid or expired HMAC headers');\n}\nconst canonical = `${ts}.${nonce}.${JSON.stringify(body)}`;\nconst expected = 'sha256=' + crypto.createHmac('sha256', secret).update(canonical).digest('hex');\nconst a = Buffer.from(sig);\nconst b = Buffer.from(expected);\nif (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {\n  throw new Error('HMAC signature verification failed');\n}\nif (body.eventName === 'AppointmentVerificationRequested') {\n  throw new Error('OTP events are prohibited in n8n workflows');\n}\nreturn [{ json: body }];"
+      },
+      "id": "eh-verify-hmac",
+      "name": "Verify Signed Envelope & Reject OTPs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.eventName }}",
+                    "rightValue": "AppointmentRequested|AppointmentConfirmed|AppointmentReminderDue|AppointmentRescheduleProposed|AppointmentRescheduled|AppointmentCancelled|AppointmentDeclined",
+                    "operator": { "type": "string", "operation": "regex" }
+                  }
+                ]
+              },
+              "outputKey": "appointment_events"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.eventName }}",
+                    "rightValue": "HospitalEnquiryReceived|HospitalEnquiryAssigned|ConsultantScheduleChanged",
+                    "operator": { "type": "string", "operation": "regex" }
+                  }
+                ]
+              },
+              "outputKey": "enquiry_and_staff_events"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.eventName }}",
+                    "rightValue": "CommunicationDeliveryFailed",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              },
+              "outputKey": "failure_events"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "eh-route-event",
+      "name": "Route Canonical Hospital Event",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_WORKFLOW_02_ID",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "eh-call-wf-02",
+      "name": "Call Appointment Notification Workflow",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.1,
+      "position": [980, 140]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_WORKFLOW_04_ID",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "eh-call-wf-04",
+      "name": "Call Enquiry & Staff Notification Workflow",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.1,
+      "position": [980, 300]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_WORKFLOW_06_ID",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "eh-call-wf-06",
+      "name": "Call Failure & Retry Workflow",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.1,
+      "position": [980, 460]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { accepted: true, eventId: $json.eventId, correlationId: $json.correlationId } }}",
+        "options": { "responseCode": 202 }
+      },
+      "id": "eh-ingress-ack",
+      "name": "Acknowledge Signed Event",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1240, 300]
+    }
+  ],
+  "connections": {
+    "Hospital Event Webhook": {
+      "main": [[{ "node": "Verify Signed Envelope & Reject OTPs", "type": "main", "index": 0 }]]
+    },
+    "Verify Signed Envelope & Reject OTPs": {
+      "main": [[{ "node": "Route Canonical Hospital Event", "type": "main", "index": 0 }]]
+    },
+    "Route Canonical Hospital Event": {
+      "main": [
+        [{ "node": "Call Appointment Notification Workflow", "type": "main", "index": 0 }],
+        [{ "node": "Call Enquiry & Staff Notification Workflow", "type": "main", "index": 0 }],
+        [{ "node": "Call Failure & Retry Workflow", "type": "main", "index": 0 }]
+      ]
+    },
+    "Call Appointment Notification Workflow": {
+      "main": [[{ "node": "Acknowledge Signed Event", "type": "main", "index": 0 }]]
+    },
+    "Call Enquiry & Staff Notification Workflow": {
+      "main": [[{ "node": "Acknowledge Signed Event", "type": "main", "index": 0 }]]
+    },
+    "Call Failure & Retry Workflow": {
+      "main": [[{ "node": "Acknowledge Signed Event", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {},
+  "versionId": "eh-wf-01-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [{ "name": "elite-hospital" }, { "name": "privacy-minimized" }]
+}

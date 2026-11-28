@@ -1,0 +1,83 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1764000000000,
+      "tag": "0000_elite_hospital_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1764090000000,
+      "tag": "0001_appointment_operations_domain",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1764180000000,
+      "tag": "0002_api_verification_sessions_and_change_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1764270000000,
+      "tag": "0003_admin_auth_rbac_staff_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1764360000000,
+      "tag": "0004_reception_appointments_queue_and_enquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1764450000000,
+      "tag": "0005_consultant_speciality_and_schedule_ops",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1764540000000,
+      "tag": "0006_cms_content_media_and_governance",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1764630000000,
+      "tag": "0007_hospital_knowledge_base_pgvector",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1764720000000,
+      "tag": "0008_ai_conversation_assistant",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1764810000000,
+      "tag": "0009_communications_and_n8n_automation",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1764900000000,
+      "tag": "0010_ai_automation_finops_governance",
+      "breakpoints": true
+    }
+  ]
+}

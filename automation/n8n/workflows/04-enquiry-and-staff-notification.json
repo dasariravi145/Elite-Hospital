@@ -1,0 +1,75 @@
+{
+  "name": "04 - Elite Hospital Enquiry & Staff Notification",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "eh-wf04-trigger",
+      "name": "Sub-Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst secret = $env.N8N_CALLBACK_SIGNING_SECRET || '';\nif (!secret || secret.length < 16) {\n  throw new Error('N8N_CALLBACK_SIGNING_SECRET missing');\n}\nconst envelope = $input.first().json;\nconst rawBody = JSON.stringify(envelope);\nconst ts = String(Math.floor(Date.now() / 1000));\nconst nonce = crypto.randomUUID();\nconst hex = crypto.createHmac('sha256', secret).update(`${ts}.${nonce}.${rawBody}`).digest('hex');\nreturn [{\n  json: {\n    envelope,\n    ehSignature: `sha256=${hex}`,\n    ehTimestamp: ts,\n    ehNonce: nonce,\n    correlationId: envelope.correlationId\n  }\n}];"
+      },
+      "id": "eh-wf04-sign",
+      "name": "Sign Enquiry/Staff Alert Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ELITE_HOSPITAL_APP_URL }}/api/v1/internal/automation/execute-notification",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "x-eh-signature", "value": "={{ $json.ehSignature }}" },
+            { "name": "x-eh-timestamp", "value": "={{ $json.ehTimestamp }}" },
+            { "name": "x-eh-nonce", "value": "={{ $json.ehNonce }}" },
+            { "name": "x-correlation-id", "value": "={{ $json.correlationId }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.envelope }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "eh-wf04-exec",
+      "name": "Execute Enquiry or Staff Alert in App",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 300],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "Sub-Workflow Trigger": {
+      "main": [[{ "node": "Sign Enquiry/Staff Alert Request", "type": "main", "index": 0 }]]
+    },
+    "Sign Enquiry/Staff Alert Request": {
+      "main": [[{ "node": "Execute Enquiry or Staff Alert in App", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {},
+  "versionId": "eh-wf-04-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [{ "name": "elite-hospital" }, { "name": "enquiry-staff-alerts" }]
+}

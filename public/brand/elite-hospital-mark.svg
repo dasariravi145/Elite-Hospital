@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="Elite Hospital emblem">
+  <rect x="2" y="2" width="44" height="44" rx="10" fill="#103D39" />
+  <rect x="4.5" y="4.5" width="39" height="39" rx="8" stroke="#C49A62" stroke-opacity="0.55" stroke-width="1" />
+  <path
+    d="M24 12.5V35.5M12.5 24H35.5"
+    stroke="#F7F5EF"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <circle cx="24" cy="24" r="4.25" fill="#103D39" stroke="#C49A62" stroke-width="1.75" />
+</svg>

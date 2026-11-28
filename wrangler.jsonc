@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elite-hospital",
+  "account_id": "6d9c256a3558f04617930aa62f12f767",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-02-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "minify": true,
+  "workers_dev": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "elitehospital.dsecops88.online",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_APP_ENV": "staging",
+    "NEXT_PUBLIC_SITE_URL": "https://elitehospital.dsecops88.online",
+    "NEXT_PUBLIC_DEFAULT_LOCALE": "en",
+    "TZ": "Asia/Kolkata",
+    "NEXT_IMAGE_UNOPTIMIZED": "true",
+    "TRUSTED_PROXY_PLATFORM": "cloudflare",
+    "ENABLE_APPOINTMENT_REQUESTS": "false",
+    "ENABLE_PATIENT_VERIFICATION": "false",
+    "ENABLE_PATIENT_STATUS_LOOKUP": "false",
+    "ENABLE_SELF_SERVICE_CANCELLATION": "false",
+    "ENABLE_RESCHEDULE_REQUESTS": "false",
+    "ENABLE_GENERAL_ENQUIRIES": "false",
+    "ENABLE_SMS_NOTIFICATIONS": "false",
+    "ENABLE_TURNSTILE_CHALLENGE": "false",
+    "ENABLE_INITIAL_ADMIN_BOOTSTRAP": "false",
+    "ENABLE_EXTERNAL_AI": "false",
+    "AI_CHAT_ENABLED": "false",
+    "AI_CHAT_PROVIDER": "disabled",
+    "AI_EMBEDDING_ENABLED": "false",
+    "AI_EMBEDDING_PROVIDER": "disabled",
+    "ENABLE_WHATSAPP_NOTIFICATIONS": "false",
+    "ENABLE_EMAIL_NOTIFICATIONS": "false",
+    "ENABLE_N8N_WEBHOOKS": "false",
+    "COMMUNICATIONS_ENABLED": "false",
+    "N8N_AUTOMATION_ENABLED": "false",
+    "WHATSAPP_ENABLED": "false",
+    "EMAIL_ENABLED": "false",
+    "SMS_ENABLED": "false"
+  }
+}

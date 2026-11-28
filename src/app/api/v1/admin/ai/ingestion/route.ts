@@ -1,0 +1,14 @@
+import {
+  handleGetAdminAiIngestion,
+  handlePostAdminAiIngestionMutation,
+} from '@/server/api/handlers/admin-governance-handlers';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET(request: Request) {
+  return handleGetAdminAiIngestion(request);
+}
+
+export async function POST(request: Request) {
+  return handlePostAdminAiIngestionMutation(request);
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Elite Hospital Signed n8n Event Envelope",
+  "type": "object",
+  "required": [
+    "eventId",
+    "idempotencyKey",
+    "eventType",
+    "timestampIso",
+    "schemaVersion",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 120
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "appointment.requested",
+        "appointment.confirmed",
+        "appointment.reminder_due",
+        "appointment.rescheduled",
+        "appointment.cancelled",
+        "appointment.no_show_followup",
+        "patient.enquiry_received",
+        "chatbot.reception_handover",
+        "patient.feedback_submitted",
+        "report.daily_appointments_summary",
+        "report.weekly_management_summary",
+        "notification.retry_requested",
+        "knowledge.sync_requested",
+        "system.failure_alert",
+        "chatbot.orchestration_event"
+      ]
+    },
+    "timestampIso": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

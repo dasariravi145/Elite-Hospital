@@ -1,0 +1,94 @@
+{
+  "name": "06 - Elite Hospital Communication Failure and Retry",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "eh-wf06-trigger",
+      "name": "Sub-Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [240, 220]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "eh-wf06-retry-cron",
+      "name": "Outbox Sweep Scheduler (Every 5 Min)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 420]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst secret = $env.N8N_CALLBACK_SIGNING_SECRET || '';\nif (!secret || secret.length < 16) {\n  throw new Error('N8N_CALLBACK_SIGNING_SECRET missing');\n}\nconst input = $input.first().json || {};\nconst isFailureAlert = input.eventName === 'CommunicationDeliveryFailed';\nconst targetPath = isFailureAlert\n  ? '/api/v1/internal/automation/execute-notification'\n  : '/api/v1/internal/automation/dispatch-outbox';\nconst body = isFailureAlert ? input : { batchSize: 20 };\nconst rawBody = JSON.stringify(body);\nconst ts = String(Math.floor(Date.now() / 1000));\nconst nonce = crypto.randomUUID();\nconst hex = crypto.createHmac('sha256', secret).update(`${ts}.${nonce}.${rawBody}`).digest('hex');\nreturn [{\n  json: {\n    targetPath,\n    body,\n    ehSignature: `sha256=${hex}`,\n    ehTimestamp: ts,\n    ehNonce: nonce,\n    correlationId: input.correlationId || crypto.randomUUID()\n  }\n}];"
+      },
+      "id": "eh-wf06-prepare",
+      "name": "Prepare Retry Batch or Staff Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ELITE_HOSPITAL_APP_URL }}{{ $json.targetPath }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "x-eh-cron-secret", "value": "={{ $env.N8N_INTERNAL_CRON_SECRET }}" },
+            { "name": "x-eh-signature", "value": "={{ $json.ehSignature }}" },
+            { "name": "x-eh-timestamp", "value": "={{ $json.ehTimestamp }}" },
+            { "name": "x-eh-nonce", "value": "={{ $json.ehNonce }}" },
+            { "name": "x-correlation-id", "value": "={{ $json.correlationId }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "eh-wf06-dispatch",
+      "name": "Execute Outbox Sweep or Alert in App",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [800, 320]
+    }
+  ],
+  "connections": {
+    "Sub-Workflow Trigger": {
+      "main": [[{ "node": "Prepare Retry Batch or Staff Alert", "type": "main", "index": 0 }]]
+    },
+    "Outbox Sweep Scheduler (Every 5 Min)": {
+      "main": [[{ "node": "Prepare Retry Batch or Staff Alert", "type": "main", "index": 0 }]]
+    },
+    "Prepare Retry Batch or Staff Alert": {
+      "main": [[{ "node": "Execute Outbox Sweep or Alert in App", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {},
+  "versionId": "eh-wf-06-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [{ "name": "elite-hospital" }, { "name": "dead-letter-and-retry" }]
+}

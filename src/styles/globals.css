@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--eh-ivory);
+    color: var(--eh-ink-primary);
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-dm-sans), system-ui, -apple-system, 'Segoe UI', Roboto,
+      sans-serif;
+    font-size: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);
+    line-height: 1.65;
+    background-color: var(--eh-ivory);
+    color: var(--eh-ink-primary);
+    overflow-x: clip;
+  }
+
+  section[id],
+  h1[id],
+  h2[id],
+  h3[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  /* Telugu script uses Noto Sans Telugu with increased line height and zero negative tracking */
+  :lang(te),
+  .font-telugu {
+    font-family: var(--font-telugu), var(--font-dm-sans), 'Noto Sans Telugu', Gautami,
+      sans-serif;
+    line-height: 1.75;
+    letter-spacing: normal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-manrope), var(--font-dm-sans), system-ui, sans-serif;
+    color: var(--eh-navy);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  :lang(te) :is(h1, h2, h3, h4, h5, h6),
+  :is(h1, h2, h3, h4, h5, h6):lang(te),
+  :lang(te) .font-heading {
+    font-family: var(--font-telugu), var(--font-manrope), var(--font-dm-sans),
+      'Noto Sans Telugu', sans-serif;
+    letter-spacing: normal;
+  }
+
+  /* Consistent accessible focus indicator across keyboard interactions */
+  :focus-visible {
+    outline: 2px solid var(--eh-emerald);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgb(var(--eh-emerald-rgb) / 0.14);
+    color: var(--eh-navy);
+  }
+}
+
+@layer utilities {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background-color: var(--eh-emerald);
+    color: var(--eh-white);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--eh-radius-sm);
+    font-weight: 600;
+    transition: top var(--eh-duration-fast) var(--eh-ease-editorial);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .hairline-divider {
+    border-color: var(--eh-border);
+  }
+}

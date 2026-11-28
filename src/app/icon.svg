@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#103D39" />
+  <rect x="6" y="6" width="52" height="52" rx="8" fill="none" stroke="#C49A62" stroke-width="2" stroke-opacity="0.7" />
+  <text
+    x="32"
+    y="42"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="-0.02em"
+    fill="#F7F5EF"
+  >
+    E
+  </text>
+</svg>

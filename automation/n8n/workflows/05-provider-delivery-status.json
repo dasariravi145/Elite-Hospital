@@ -1,0 +1,93 @@
+{
+  "name": "05 - Elite Hospital Provider Delivery Status",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "elite-hospital-delivery-status",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "eh-wf05-webhook",
+      "name": "Delivery Callback Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "elite-hospital-delivery-status"
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst secret = $env.N8N_CALLBACK_SIGNING_SECRET || '';\nif (!secret || secret.length < 16) {\n  throw new Error('N8N_CALLBACK_SIGNING_SECRET missing');\n}\nconst headers = $input.first().json.headers || {};\nconst sig = (headers['x-eh-signature'] || '').toLowerCase();\nconst tsHdr = String(headers['x-eh-timestamp'] || '').trim();\nconst nonceHdr = String(headers['x-eh-nonce'] || '').trim();\nconst tsNum = Number(tsHdr);\nconst nowSec = Math.floor(Date.now() / 1000);\nif (!sig || !/^[0-9]+$/.test(tsHdr) || !Number.isInteger(tsNum) || Math.abs(nowSec - tsNum) > 300 || nonceHdr.length < 8 || nonceHdr.length > 120) {\n  throw new Error('Invalid or expired inbound delivery callback replay headers');\n}\nconst body = $input.first().json.body || {};\nconst expectedIn = 'sha256=' + crypto.createHmac('sha256', secret).update(`${tsHdr}.${nonceHdr}.${JSON.stringify(body)}`).digest('hex');\nconst a = Buffer.from(sig);\nconst b = Buffer.from(expectedIn);\nif (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {\n  throw new Error('Inbound delivery callback HMAC rejected');\n}\nconst callbackBody = {\n  providerName: String(body.providerName || 'unknown'),\n  providerMessageId: String(body.providerMessageId || ''),\n  providerEventKey: String(body.providerEventKey || ''),\n  channel: body.channel,\n  reportedStatus: body.reportedStatus,\n  rawStatusLabel: String(body.rawStatusLabel || body.reportedStatus || 'unknown'),\n  occurredAtIso: String(body.occurredAtIso || new Date().toISOString()),\n  suppressionDestination: body.suppressionDestination || null,\n  suppressionReason: body.suppressionReason || null\n};\nconst rawOut = JSON.stringify(callbackBody);\nconst tsOut = String(Math.floor(Date.now() / 1000));\nconst nonceOut = crypto.randomUUID();\nconst outSig = 'sha256=' + crypto.createHmac('sha256', secret).update(`${tsOut}.${nonceOut}.${rawOut}`).digest('hex');\nreturn [{\n  json: {\n    callbackBody,\n    ehSignature: outSig,\n    ehTimestamp: tsOut,\n    ehNonce: nonceOut,\n    correlationId: crypto.randomUUID()\n  }\n}];"
+      },
+      "id": "eh-wf05-normalize",
+      "name": "Verify & Normalize Delivery Receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ELITE_HOSPITAL_APP_URL }}/api/v1/internal/automation/delivery-callback",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "x-eh-signature", "value": "={{ $json.ehSignature }}" },
+            { "name": "x-eh-timestamp", "value": "={{ $json.ehTimestamp }}" },
+            { "name": "x-eh-nonce", "value": "={{ $json.ehNonce }}" },
+            { "name": "x-correlation-id", "value": "={{ $json.correlationId }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.callbackBody }}",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "eh-wf05-forward",
+      "name": "Reconcile Receipt in App",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [780, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { received: true } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "eh-wf05-ack",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1040, 300]
+    }
+  ],
+  "connections": {
+    "Delivery Callback Webhook": {
+      "main": [[{ "node": "Verify & Normalize Delivery Receipt", "type": "main", "index": 0 }]]
+    },
+    "Verify & Normalize Delivery Receipt": {
+      "main": [[{ "node": "Reconcile Receipt in App", "type": "main", "index": 0 }]]
+    },
+    "Reconcile Receipt in App": {
+      "main": [[{ "node": "Respond OK", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {},
+  "versionId": "eh-wf-05-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [{ "name": "elite-hospital" }, { "name": "delivery-receipts" }]
+}

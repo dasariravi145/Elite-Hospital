@@ -1,0 +1,32 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Build outputs
+/.next/
+/out/
+/.open-next/
+/.wrangler/
+/dist/
+/build/
+/coverage/
+
+# Environment variables (never commit secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# TypeScript & tooling caches
+*.tsbuildinfo
+next-env.d.ts
+.eslintcache
+
+# Logs & OS artifacts
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db

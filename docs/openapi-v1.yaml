@@ -1,0 +1,176 @@
+openapi: 3.1.0
+info:
+  title: Elite Hospital Tirupati Public & Patient Appointment API
+  version: 1.0.0
+  description: >-
+    Versioned REST API contract covering approved hospital directory reads, availability checks,
+    privacy-minimised appointment request submissions, OTP-verified appointment status & change workflows,
+    general enquiries, and liveness diagnostics. Internal administrative routes are excluded.
+servers:
+  - url: /
+paths:
+  /api/health/live:
+    get:
+      summary: Minimal application liveness check
+      responses:
+        "200":
+          description: Application runtime alive
+  /api/v1/specialities:
+    get:
+      summary: List published hospital specialities
+      responses:
+        "200":
+          description: Published speciality array
+  /api/v1/consultants:
+    get:
+      summary: Search published and verified consultants
+      parameters:
+        - in: query
+          name: speciality
+          schema:
+            type: string
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        "200":
+          description: Bounded consultant public DTOs
+  /api/v1/consultants/{slug}:
+    get:
+      summary: Get single published consultant DTO
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Published consultant profile
+        "404":
+          description: Consultant not found or unpublished
+  /api/v1/appointments/configuration:
+    get:
+      summary: Public booking configuration and approved defaults
+      responses:
+        "200":
+          description: Safe operational configuration
+  /api/v1/appointments/availability:
+    get:
+      summary: Deterministic consultation availability evaluation
+      parameters:
+        - in: query
+          name: specialitySlug
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: preferredDate
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: consultantId
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Availability state notice (non-reserving)
+  /api/v1/appointments:
+    post:
+      summary: Submit an appointment request (initial status REQUESTED)
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Appointment request recorded cleanly
+        "400":
+          description: Validation error or malformed JSON
+        "409":
+          description: Idempotency conflict or active duplicate
+        "413":
+          description: Payload too large
+        "415":
+          description: Unsupported content type
+        "429":
+          description: Rate limit exceeded
+        "503":
+          description: Service disabled or DB unavailable
+  /api/v1/appointments/verification/request:
+    post:
+      summary: Request OTP challenge via approved provider without appointment enumeration
+      responses:
+        "200":
+          description: Generic non-enumerating acknowledgement
+        "503":
+          description: Verification provider unavailable
+  /api/v1/appointments/verification/confirm:
+    post:
+      summary: Verify 6-digit OTP and issue scoped HttpOnly patient session cookie
+      responses:
+        "200":
+          description: Scoped session cookie set
+        "401":
+          description: Challenge expired, invalid, locked, or mismatched
+  /api/v1/appointments/status:
+    post:
+      summary: Retrieve non-sensitive verified appointment status
+      security:
+        - PatientSessionCookie: []
+      responses:
+        "200":
+          description: Patient-safe status projection (Cache-Control no-store)
+        "401":
+          description: Verification session missing
+        "403":
+          description: Session scoped to different appointment
+  /api/v1/appointments/cancellation-request:
+    post:
+      summary: Submit patient cancellation request or authorised immediate cancellation
+      security:
+        - PatientSessionCookie: []
+      responses:
+        "200":
+          description: Cancellation request recorded or processed
+  /api/v1/appointments/reschedule-request:
+    post:
+      summary: Submit alternative preferred date and session request
+      security:
+        - PatientSessionCookie: []
+      responses:
+        "200":
+          description: Reschedule request recorded preserving confirmed appointment
+  /api/v1/appointments/reschedule-response:
+    post:
+      summary: Accept or decline a hospital-proposed reschedule
+      security:
+        - PatientSessionCookie: []
+      responses:
+        "200":
+          description: Proposal response recorded atomically
+  /api/v1/enquiries:
+    post:
+      summary: Submit a non-medical hospital enquiry
+      responses:
+        "201":
+          description: Enquiry recorded cleanly
+components:
+  securitySchemes:
+    PatientSessionCookie:
+      type: apiKey
+      in: cookie
+      name: eh_patient_session

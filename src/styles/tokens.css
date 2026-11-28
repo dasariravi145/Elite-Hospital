@@ -1,0 +1,102 @@
+/* ==========================================================================
+ * Elite Hospital, Tirupati — Design System Tokens ("Elite Signature Care")
+ * WCAG 2.2 AA accessible palette, fluid medical typography, and motion rules.
+ * ========================================================================== */
+
+:root {
+  /* Core Brand Palette (Hex + RGB channels for Tailwind alpha composition) */
+  --eh-emerald: #103d39;
+  --eh-emerald-rgb: 16 61 57;
+
+  --eh-emerald-deep: #0b2d2a;
+  --eh-emerald-deep-rgb: 11 45 42;
+
+  --eh-navy: #102a32;
+  --eh-navy-rgb: 16 42 50;
+
+  --eh-ivory: #f7f5ef;
+  --eh-ivory-rgb: 247 245 239;
+
+  --eh-ivory-elevated: #fbf9f4;
+  --eh-ivory-elevated-rgb: 251 249 244;
+
+  --eh-gold: #c49a62;
+  --eh-gold-rgb: 196 154 98;
+
+  /* High-contrast warm bronze ink for text accents on light ivory/white (>= 4.5:1) */
+  --eh-gold-ink: #7a5928;
+  --eh-gold-ink-rgb: 122 89 40;
+
+  --eh-sage: #e3efe9;
+  --eh-sage-rgb: 227 239 233;
+
+  --eh-white: #ffffff;
+  --eh-white-rgb: 255 255 255;
+
+  /* Reserved exclusively for emergency actions and critical medical states */
+  --eh-emergency: #b42318;
+  --eh-emergency-rgb: 180 35 24;
+
+  --eh-emergency-soft: #fef3f2;
+  --eh-emergency-soft-rgb: 254 243 242;
+
+  /* Accessible Ink & Hairline Tokens */
+  --eh-ink-primary: #102a32;
+  --eh-ink-primary-rgb: 16 42 50;
+
+  --eh-ink-secondary: #334e55;
+  --eh-ink-secondary-rgb: 51 78 85;
+
+  --eh-ink-muted: #4b6268;
+  --eh-ink-muted-rgb: 75 98 104;
+
+  --eh-border: #dcd6c8;
+  --eh-border-rgb: 220 214 200;
+
+  /* Semantic Editorial Surfaces & Decorative Borders */
+  --eh-surface-primary: var(--eh-ivory);
+  --eh-surface-secondary: var(--eh-white);
+  --eh-surface-editorial: var(--eh-ivory-elevated);
+  --eh-surface-clinical: var(--eh-sage);
+  --eh-border-subtle: var(--eh-border);
+  --eh-border-decorative: rgb(196 154 98 / 0.45);
+  --eh-overlay-scrim: rgb(16 42 50 / 0.58);
+
+  /* Spacing & Gutter Tokens */
+  --eh-gutter-mobile: 1.25rem;
+  --eh-gutter-desktop: 2.5rem;
+  --eh-section-y: clamp(3.5rem, 6vw, 6.25rem);
+
+  /* Elevation & Rhythm */
+  --eh-radius-sm: 0.375rem;
+  --eh-radius-md: 0.75rem;
+  --eh-shadow-editorial:
+    0 1px 2px rgb(16 42 50 / 0.05), 0 8px 24px -8px rgb(16 42 50 / 0.08);
+  --eh-focus-ring: 0 0 0 3px rgb(16 61 57 / 0.35);
+
+  /* Motion Durations */
+  --eh-duration-fast: 150ms;
+  --eh-duration-base: 240ms;
+  --eh-duration-slow: 400ms;
+  --eh-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Touch Target Minimums (WCAG 2.2 AA & Elderly Accessibility) */
+  --eh-touch-target: 44px;
+
+  /* Centralized Z-Index Hierarchy (prevents navigation, quick-bar, modal, and toast collisions) */
+  --eh-z-sticky-header: 30;
+  --eh-z-mobile-quick-bar: 35;
+  --eh-z-chatbot-slot: 38;
+  --eh-z-mega-menu: 45;
+  --eh-z-mobile-drawer: 50;
+  --eh-z-modal: 60;
+  --eh-z-toast: 70;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --eh-duration-fast: 0ms;
+    --eh-duration-base: 0ms;
+    --eh-duration-slow: 0ms;
+  }
+}
