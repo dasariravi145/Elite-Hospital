@@ -197,6 +197,15 @@ describe('Prompt 13 Tracking State, Reference Normalization, ICS Export & Error 
   });
 });
 
+function getNextWeekdayDateIso(): string {
+  const date = new Date();
+  date.setUTCDate(date.getUTCDate() + 2);
+  while (date.getUTCDay() === 0) {
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
+  return date.toISOString().slice(0, 10);
+}
+
 describe('Prompt 13 Anti-Enumeration Challenge Flow & Server-Side Session Termination', () => {
   it('returns indistinguishable challenge shapes and permanently revokes only the active session on logout', async () => {
     const uow = createInMemoryAppointmentUnitOfWork(createDefaultTestDbState());
@@ -207,6 +216,8 @@ describe('Prompt 13 Anti-Enumeration Challenge Flow & Server-Side Session Termin
       rateLimiter: new InMemoryRateLimiter(),
     };
 
+    const preferredDate = getNextWeekdayDateIso();
+
     const appt1 = await createAppointmentRequest(
       {
         idempotencyKey: 'trk-create-1-00000000000001',
@@ -214,7 +225,7 @@ describe('Prompt 13 Anti-Enumeration Challenge Flow & Server-Side Session Termin
         patientPhone: '9848011122',
         specialitySlug: 'orthopaedics',
         requestedConsultantId: null,
-        preferredDate: '2026-11-30',
+        preferredDate,
         preferredSession: 'MORNING',
         privacyAcknowledged: true,
         privacyPolicyVersionTag: 'v1.0-approved',

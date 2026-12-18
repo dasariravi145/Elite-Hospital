@@ -261,8 +261,8 @@ export const HOSPITAL_IMAGE_REGISTRY: ReadonlyArray<HospitalImageAsset> = [
       te: 'ఇన్‌పేషెంట్ చికిత్స గదులు',
     },
     editorialFallbackSubtitle: {
-      en: '100-bed hospital capacity (provisional)',
-      te: '100 పడకల ఆసుపత్రి సామర్థ్యం (తాత్కాలికం)',
+      en: 'Inpatient care guidance confirmed via hospital reception',
+      te: 'ఇన్‌పేషెంట్ గదుల వివరాలు రిసెప్షన్ ద్వారా నిర్ధారించబడతాయి',
     },
     internalLaunchNote: 'Photograph sanitized unoccupied patient room.',
   }),
@@ -291,8 +291,8 @@ export const HOSPITAL_IMAGE_REGISTRY: ReadonlyArray<HospitalImageAsset> = [
       te: 'ఇంటెన్సివ్ కేర్ యూనిట్ (ICU)',
     },
     editorialFallbackSubtitle: {
-      en: '10 ICU beds (provisional · pending management confirmation)',
-      te: '10 ఐసీయూ పడకలు (తాత్కాలిక సమాచారం)',
+      en: 'Critical care admission details confirmed directly via reception',
+      te: 'ఐసీయూ అడ్మిషన్ వివరాల కోసం రిసెప్షన్‌ను సంప్రదించండి',
     },
     internalLaunchNote: 'Requires clinical director clearance; ensure zero patient privacy exposure.',
   }),

@@ -133,7 +133,7 @@ export const resendWebhookPayloadSchema = z
     data: z
       .object({
         email_id: z.string().min(1).max(160),
-        to: z.array(z.string().max(254)).optional(),
+        to: z.array(z.string().max(254)).max(20).optional(),
       })
       .passthrough(),
   })

@@ -125,9 +125,18 @@ export function PatientExperiencesPageView({
                   </span>
                 </div>
 
-                <p className="font-heading text-heading-sm font-semibold text-navy-brand">
-                  {`${HOSPITAL_CONFIG.suppliedListings.googleRating.value}/5 · ${HOSPITAL_CONFIG.suppliedListings.googleReviewCount.value} ${isTelugu ? 'సూచించిన సమీక్షలు' : 'supplied reviews'}`}
-                </p>
+                {HOSPITAL_CONFIG.suppliedListings.googleRating.verification
+                  .verificationStatus === 'verified' ? (
+                  <p className="font-heading text-heading-sm font-semibold text-navy-brand">
+                    {`${HOSPITAL_CONFIG.suppliedListings.googleRating.value}/5 · ${HOSPITAL_CONFIG.suppliedListings.googleReviewCount.value} ${isTelugu ? 'ధృవీకరించిన సమీక్షలు' : 'verified reviews'}`}
+                  </p>
+                ) : (
+                  <p className="font-heading text-heading-sm font-semibold text-navy-brand">
+                    {isTelugu
+                      ? 'ధృవీకరించిన రోగుల అభిప్రాయాలు అనుమతి తర్వాత ప్రచురించబడతాయి'
+                      : 'Verified patient experiences published strictly after written consent'}
+                  </p>
+                )}
 
                 <p className="max-w-reading text-body-sm text-ink-secondary">
                   {HOMEPAGE_COPY.experiences.pendingPermissionNote[locale]}

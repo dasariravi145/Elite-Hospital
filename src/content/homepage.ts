@@ -187,8 +187,8 @@ export const HOMEPAGE_COPY = {
       te: 'ఒకే ప్రాంగణంలో సంరక్షణ మరియు సహాయం.',
     },
     subtitle: {
-      en: 'Inpatient beds, intensive care monitoring, on-campus pharmacy dispensing, X-ray imaging, and reception & emergency contact guidance.',
-      te: 'ఇన్‌పేషెంట్ పడకలు, ఐసీయూ పర్యవేక్షణ, ఫార్మసీ, ఎక్స్-రే మరియు ఆసుపత్రి సహాయక వివరాలు.',
+      en: 'Inpatient bed care, on-campus pharmacy dispensing, X-ray imaging, and reception & emergency contact guidance.',
+      te: 'ఇన్‌పేషెంట్ సంరక్షణ పడకలు, ఫార్మసీ, ఎక్స్-రే మరియు ఆసుపత్రి సహాయక వివరాలు.',
     },
   },
   booking: {

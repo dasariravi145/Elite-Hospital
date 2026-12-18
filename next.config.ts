@@ -48,6 +48,10 @@ const nextConfig: NextConfig = {
     deviceSizes: [360, 640, 768, 1024, 1280, 1536],
     imageSizes: [64, 128, 256, 384],
     unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === 'true',
+    localPatterns: [
+      { pathname: '/images/**' },
+      { pathname: '/brand/**' },
+    ],
     remotePatterns: resolveOptionalR2RemotePattern(),
   },
   async redirects() {

@@ -7,6 +7,7 @@ import type { Locale } from '@/types/i18n';
 export interface HospitalStatisticsStripProps {
   locale?: Locale;
   includeSuppliedGoogleListing?: boolean;
+  excludeIcuCapacity?: boolean;
   liveFacts?: ReadonlyArray<HospitalFactEntity>;
   className?: string;
 }
@@ -19,6 +20,7 @@ export interface HospitalStatisticsStripProps {
 export function HospitalStatisticsStrip({
   locale = 'en',
   includeSuppliedGoogleListing = false,
+  excludeIcuCapacity = false,
   liveFacts,
   className,
 }: HospitalStatisticsStripProps) {
@@ -32,8 +34,13 @@ export function HospitalStatisticsStrip({
     value: string;
     label: string;
     note: string;
-  }> = [
-    {
+  }> = [];
+
+  if (
+    bedsFact?.verificationStatus === 'verified' ||
+    HOSPITAL_CONFIG.capacity.totalHospitalBeds.verification.verificationStatus === 'verified'
+  ) {
+    items.push({
       key: 'beds',
       value: bedsFact
         ? bedsFact.value[locale]
@@ -43,16 +50,23 @@ export function HospitalStatisticsStrip({
         : isTelugu
           ? 'ఆసుపత్రి పడకలు'
           : 'Hospital Beds',
-      note:
-        bedsFact?.verificationStatus === 'verified'
-          ? isTelugu
-            ? 'యాజమాన్యం ధృవీకరించినది'
-            : 'Hospital verified'
-          : isTelugu
-            ? 'తాత్కాలిక సమాచారం'
-            : 'Provisional capacity',
-    },
-    {
+      note: isTelugu ? 'యాజమాన్యం ధృవీకరించినది' : 'Hospital verified',
+    });
+  } else {
+    items.push({
+      key: 'campus',
+      value: isTelugu ? 'తిరుపతి' : 'Tirupati',
+      label: isTelugu ? 'ఆసుపత్రి ప్రాంతం' : 'Campus Location',
+      note: isTelugu ? "రెడ్డి & రెడ్డిస్ కాలనీ · 517501" : "Reddy & Reddy's Colony · 517501",
+    });
+  }
+
+  if (
+    !excludeIcuCapacity &&
+    (icuFact?.verificationStatus === 'verified' ||
+      HOSPITAL_CONFIG.capacity.icuBeds.verification.verificationStatus === 'verified')
+  ) {
+    items.push({
       key: 'icu',
       value: icuFact
         ? icuFact.value[locale]
@@ -62,15 +76,11 @@ export function HospitalStatisticsStrip({
         : isTelugu
           ? 'ఐసీయూ పడకలు'
           : 'ICU Beds',
-      note:
-        icuFact?.verificationStatus === 'verified'
-          ? isTelugu
-            ? 'యాజమాన్యం ధృవీకరించినది'
-            : 'Hospital verified'
-          : isTelugu
-            ? 'తాత్కాలిక సమాచారం'
-            : 'Provisional ICU count',
-    },
+      note: isTelugu ? 'యాజమాన్యం ధృవీకరించినది' : 'Hospital verified',
+    });
+  }
+
+  items.push(
     {
       key: 'specialities',
       value: String(SPECIALITIES_REGISTRY.length),
@@ -79,24 +89,44 @@ export function HospitalStatisticsStrip({
     },
     {
       key: 'opd-days',
-      value: isTelugu ? 'సోమ–శని' : 'Mon–Sat',
-      label: isTelugu ? 'సాధారణ ఓపీడీ' : 'General OPD',
-      note: isTelugu
-        ? '9:30 AM–1:30 PM · 4:00–7:30 PM (తాత్కాలికం)'
-        : '9:30 AM–1:30 PM · 4:00–7:30 PM (Provisional)',
+      value:
+        HOSPITAL_CONFIG.opdSchedule.verification.verificationStatus === 'verified'
+          ? isTelugu
+            ? 'సోమ–శని'
+            : 'Mon–Sat'
+          : HOSPITAL_CONFIG.contact.primaryDisplay,
+      label: isTelugu ? 'రిసెప్షన్ & ఓపీడీ విచారణ' : 'Reception & OPD Enquiry',
+      note:
+        HOSPITAL_CONFIG.opdSchedule.verification.verificationStatus === 'verified'
+          ? isTelugu
+            ? '9:30 AM–1:30 PM · 4:00–7:30 PM'
+            : '9:30 AM–1:30 PM · 4:00–7:30 PM'
+          : isTelugu
+            ? 'సోమ–శని సంప్రదింపు వేళలను నిర్ధారించుకోండి'
+            : 'Call to confirm current consultation hours',
     },
-  ];
+    {
+      key: 'emergency-line',
+      value: HOSPITAL_CONFIG.contact.nationalEmergencyNumber,
+      label: isTelugu ? 'అత్యవసర సహాయం' : 'Urgent Emergency',
+      note: isTelugu ? 'జాతీయ అత్యవసర సహాయ సంఖ్య' : 'National emergency helpline',
+    },
+  );
 
-  if (includeSuppliedGoogleListing) {
+  if (
+    includeSuppliedGoogleListing &&
+    HOSPITAL_CONFIG.suppliedListings.googleRating.verification.verificationStatus ===
+      'verified' &&
+    HOSPITAL_CONFIG.suppliedListings.googleReviewCount.verification.verificationStatus ===
+      'verified'
+  ) {
     items.push({
       key: 'google-listing',
       value: `${HOSPITAL_CONFIG.suppliedListings.googleRating.value}/5`,
       label: isTelugu
-        ? `సూచించిన సమీక్షలు (${HOSPITAL_CONFIG.suppliedListings.googleReviewCount.value})`
-        : `Supplied Listing (${HOSPITAL_CONFIG.suppliedListings.googleReviewCount.value} reviews)`,
-      note: isTelugu
-        ? 'స్వతంత్ర ధృవీకరణకు లోబడి ఉంటుంది'
-        : 'Supplied figure · Not live feed',
+        ? `ధృవీకరించబడిన సమీక్షలు (${HOSPITAL_CONFIG.suppliedListings.googleReviewCount.value})`
+        : `Verified Rating (${HOSPITAL_CONFIG.suppliedListings.googleReviewCount.value} reviews)`,
+      note: isTelugu ? 'ధృవీకరించబడిన సమాచారం' : 'Verified listing',
     });
   }
 
@@ -111,7 +141,7 @@ export function HospitalStatisticsStrip({
       <dl
         className={cn(
           'grid grid-cols-1 divide-y divide-border-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0',
-          includeSuppliedGoogleListing ? 'lg:grid-cols-5' : 'lg:grid-cols-4',
+          items.length >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4',
         )}
       >
         {items.map((item) => (

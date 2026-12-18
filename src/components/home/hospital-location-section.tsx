@@ -77,9 +77,14 @@ export function HospitalLocationSection() {
                       {HOSPITAL_CONFIG.opdSchedule.operatingDays[locale]}
                     </p>
                     <p className="mt-0.5">
-                      {HOSPITAL_CONFIG.opdSchedule.sessions
-                        .map((s) => `${s.label[locale]}: ${s.displayRange[locale]}`)
-                        .join(' · ')}
+                      {HOSPITAL_CONFIG.opdSchedule.verification.verificationStatus ===
+                      'verified'
+                        ? HOSPITAL_CONFIG.opdSchedule.sessions
+                            .map((s) => `${s.label[locale]}: ${s.displayRange[locale]}`)
+                            .join(' · ')
+                        : isTelugu
+                          ? 'సంప్రదింపు వేళల కోసం 077998 10077 లో రిసెప్షన్‌లో నిర్ధారించుకోండి.'
+                          : `Please confirm current consultation timings with reception on ${HOSPITAL_CONFIG.contact.primaryDisplay}.`}
                     </p>
                   </div>
                 </div>

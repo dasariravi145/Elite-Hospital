@@ -135,7 +135,10 @@ export function buildHospitalStructuredData(): Record<string, unknown> {
       name: 'Tirupati',
     },
     medicalSpecialty: SPECIALITIES_REGISTRY.map((speciality) => speciality.name.en),
-    openingHoursSpecification: [
+  };
+
+  if (HOSPITAL_CONFIG.opdSchedule.verification.verificationStatus === 'verified') {
+    baseSchema.openingHoursSpecification = [
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: [
@@ -162,8 +165,8 @@ export function buildHospitalStructuredData(): Record<string, unknown> {
         opens: '16:00',
         closes: '19:30',
       },
-    ],
-  };
+    ];
+  }
 
   if (siteUrl) {
     baseSchema.url = siteUrl;

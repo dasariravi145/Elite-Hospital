@@ -78,10 +78,11 @@ describe('About Elite Hospital (/about)', () => {
     expect(html).toContain('Caring Hands. Curing Hearts.');
     expect(html).toContain('Care begins with the individual.');
     expect(html).toContain('Respectful patient communication');
-    expect(html).toContain('100');
-    expect(html).toContain('10');
-    expect(html).toContain('4.7/5');
-    expect(html).toContain('599');
+    expect(html).not.toContain('4.7/5');
+    expect(html).not.toContain('599 supplied');
+    expect(html).not.toContain('599 reviews');
+    expect(html).toContain('077998 10077');
+    expect(html).toContain('112');
     expect(html).toContain('href="/facilities"');
     expect(html).toContain('href="/gallery"');
 
@@ -111,8 +112,11 @@ describe('Hospital Facilities (/facilities)', () => {
     expect(html).toContain('Care and support under one roof.');
     expect(html).toContain('Planning a hospital admission.');
     expect(html).toContain('Intensive care information.');
-    expect(html).toContain('Pharmacy');
-    expect(html).toContain('X-ray');
+    expect(html).toContain('Pharmacy Enquiries');
+    expect(html).toContain('Imaging Enquiries');
+    expect(html).toContain('Confirm via Desk');
+    expect(html).not.toContain('>100<');
+    expect(html).not.toContain('>10<');
     expect(html).toContain('Before you arrive.');
     expect(html).toContain(HOSPITAL_CONFIG.contact.telHref);
     expect(html).toContain('112');

@@ -202,8 +202,8 @@ export const CENTRAL_FAQ_REPOSITORY: ReadonlyArray<CentralFaqRecord> = [
       te: 'ప్రస్తుత ఇన్‌పేషెంట్ లేదా ఐసీయూ పడకల లభ్యతను ఎలా తెలుసుకోవాలి?',
     },
     answer: {
-      en: `Although 100 hospital beds and 10 ICU beds are listed in our capacity overview (provisional), current bed availability is not displayed live online and must be verified by calling ${HOSPITAL_CONFIG.contact.primaryDisplay}.`,
-      te: `మొత్తం 100 పడకలు మరియు 10 ఐసీయూ పడకలు సామర్థ్య జాబితాలో ఉన్నప్పటికీ, ప్రస్తుత లభ్యత కోసం ${HOSPITAL_CONFIG.contact.primaryDisplay} కు కాల్ చేసి నిర్ధారించుకోవాలి.`,
+      en: `Live inpatient or critical care bed availability is not displayed online and must always be confirmed directly with Elite Hospital reception by calling ${HOSPITAL_CONFIG.contact.primaryDisplay}.`,
+      te: `ప్రస్తుత ఇన్‌పేషెంట్ లేదా ఐసీయూ పడకల లభ్యత ఆన్‌లైన్‌లో చూపబడదు; దయచేసి ${HOSPITAL_CONFIG.contact.primaryDisplay} కు కాల్ చేసి నిర్ధారించుకోండి.`,
     },
     sourceReference: 'HOSPITAL_CONFIG.capacity',
     verificationStatus: 'provisional',

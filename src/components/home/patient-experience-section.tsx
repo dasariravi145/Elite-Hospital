@@ -84,11 +84,20 @@ export function PatientExperienceSection({
                     provisionalLabel={dict.common.provisionalBadge}
                     verifiedLabel={dict.common.verifiedBadge}
                   />
-                  <p className="font-heading text-title-md font-semibold text-navy-brand">
-                    {HOSPITAL_CONFIG.suppliedListings.googleRating.value}/5 ·{' '}
-                    {HOSPITAL_CONFIG.suppliedListings.googleReviewCount.value}{' '}
-                    {isTelugu ? 'సూచించిన సమీక్షలు' : 'supplied reviews'}
-                  </p>
+                  {HOSPITAL_CONFIG.suppliedListings.googleRating.verification
+                    .verificationStatus === 'verified' ? (
+                    <p className="font-heading text-title-md font-semibold text-navy-brand">
+                      {HOSPITAL_CONFIG.suppliedListings.googleRating.value}/5 ·{' '}
+                      {HOSPITAL_CONFIG.suppliedListings.googleReviewCount.value}{' '}
+                      {isTelugu ? 'ధృవీకరించిన సమీక్షలు' : 'verified reviews'}
+                    </p>
+                  ) : (
+                    <p className="font-heading text-title-md font-semibold text-navy-brand">
+                      {isTelugu
+                        ? 'రోగుల అభిప్రాయాలు అనుమతి తర్వాత ప్రచురించబడతాయి'
+                        : 'Patient experiences published strictly after consent'}
+                    </p>
+                  )}
                   <p className="max-w-reading text-body-sm text-ink-secondary">
                     {HOMEPAGE_COPY.experiences.pendingPermissionNote[locale]}
                   </p>

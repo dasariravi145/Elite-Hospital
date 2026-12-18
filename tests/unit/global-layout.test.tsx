@@ -145,8 +145,8 @@ describe('Elite Hospital global layout & accessible UI rendering', () => {
     expect(html).toContain('Here when you need us.');
     expect(html).toContain('Plot No. 10-14-576/6');
     expect(html).toContain('Monday to Saturday');
-    expect(html).toContain('9:30 AM – 1:30 PM');
-    expect(html).toContain('4:00 PM – 7:30 PM');
+    expect(html).toContain('confirm current OPD timings with reception');
+    expect(html).not.toContain('9:30 AM – 1:30 PM');
     expect(html).toContain(year);
     expect(html).not.toContain('facebook.com');
     expect(html).not.toContain('instagram.com');

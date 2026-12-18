@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/hooks/use-language';
 import { cn } from '@/lib/cn';
 import { Container } from '@/components/ui/container';
@@ -13,6 +14,8 @@ import { DesktopNavigation } from '@/components/layout/desktop-navigation';
  */
 export function DesktopHeader() {
   const { locale } = useLanguage();
+  const pathname = usePathname() ?? '/';
+  const isHome = pathname === '/';
   const [isScrolled, setIsScrolled] = useState(false);
   const headerContainerRef = useRef<HTMLDivElement>(null);
 
@@ -29,10 +32,12 @@ export function DesktopHeader() {
     <div
       ref={headerContainerRef}
       className={cn(
-        'relative hidden border-b border-border-hairline transition-shadow duration-200 lg:block',
+        'relative hidden border-b transition-colors duration-200 lg:block',
         isScrolled
-          ? 'bg-clinical-white shadow-editorial'
-          : 'bg-ivory-elevated',
+          ? 'border-border-hairline bg-clinical-white/95 shadow-editorial backdrop-blur-md'
+          : isHome
+            ? 'border-clinical-white/10 bg-ivory-elevated/92 backdrop-blur-md'
+            : 'border-border-hairline bg-ivory-elevated',
       )}
     >
       <Container className="flex h-[78px] items-center justify-between gap-3 px-4 xl:gap-5 xl:px-8">

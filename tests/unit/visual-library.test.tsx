@@ -194,16 +194,17 @@ describe('Consultant visibility, statistics strip, and review gating', () => {
     expect(quoteHtml).toContain('Individual experiences do not imply guaranteed clinical outcomes.');
   });
 
-  it('renders hospital statistics exclusively from central configuration', () => {
+  it('renders hospital statistics exclusively from central configuration and suppresses unconfirmed figures', () => {
     const html = renderUi(<HospitalStatisticsStrip includeSuppliedGoogleListing />);
-    expect(html).toContain('100');
-    expect(html).toContain('10');
+    expect(html).toContain('Tirupati');
     expect(html).toContain('8');
-    expect(html).toContain('Mon–Sat');
+    expect(html).toContain('077998 10077');
+    expect(html).toContain('112');
+    expect(html).not.toContain('Hospital Beds');
+    expect(html).not.toContain('ICU Beds');
     expect(html).not.toContain('24/7');
-    expect(html).toContain('4.7/5');
-    expect(html).toContain('599');
-    expect(html).toContain('Not live feed');
+    expect(html).not.toContain('4.7/5');
+    expect(html).not.toContain('599 supplied');
   });
 });
 

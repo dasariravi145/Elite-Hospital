@@ -149,8 +149,13 @@ export function AdmissionPageView() {
                     {isTelugu ? 'ఆసుపత్రి పడకల సామర్థ్యం' : 'Hospital Bed Capacity'}
                   </dt>
                 </div>
-                <dd className="mt-3 font-heading text-display font-semibold text-emerald-brand">
-                  {HOSPITAL_CONFIG.capacity.totalHospitalBeds.value}
+                <dd className="mt-3 font-heading text-title-lg font-semibold text-emerald-brand">
+                  {HOSPITAL_CONFIG.capacity.totalHospitalBeds.verification
+                    .verificationStatus === 'verified'
+                    ? HOSPITAL_CONFIG.capacity.totalHospitalBeds.value
+                    : isTelugu
+                      ? 'రిసెప్షన్‌లో నిర్ధారించండి'
+                      : 'Confirm via Desk'}
                 </dd>
                 <p className="mt-1 text-caption text-ink-muted">
                   {isTelugu
@@ -166,8 +171,13 @@ export function AdmissionPageView() {
                     {isTelugu ? 'ఐసీయూ పడకల సామర్థ్యం' : 'ICU Bed Capacity'}
                   </dt>
                 </div>
-                <dd className="mt-3 font-heading text-display font-semibold text-navy-brand">
-                  {HOSPITAL_CONFIG.capacity.icuBeds.value}
+                <dd className="mt-3 font-heading text-title-lg font-semibold text-navy-brand">
+                  {HOSPITAL_CONFIG.capacity.icuBeds.verification
+                    .verificationStatus === 'verified'
+                    ? HOSPITAL_CONFIG.capacity.icuBeds.value
+                    : isTelugu
+                      ? 'రిసెప్షన్‌లో నిర్ధారించండి'
+                      : 'Confirm via Desk'}
                 </dd>
                 <p className="mt-1 text-caption text-ink-muted">
                   {isTelugu

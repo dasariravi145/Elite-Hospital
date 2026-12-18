@@ -77,12 +77,25 @@ describe('Elite Hospital homepage implementation', () => {
       expect(html).toContain(procedure.name.en);
     }
 
-    expect(html).toContain('100');
-    expect(html).toContain('10');
-    expect(html).toContain('4.7/5');
-    expect(html).toContain('599');
-    expect(html).toContain('Pharmacy');
-    expect(html).toContain('X-ray');
+    expect(html).not.toContain('100 Hospital Beds');
+    expect(html).not.toContain('4.7/5');
+    expect(html).not.toContain('599 supplied');
+    expect(html).not.toContain('599 reviews');
+    expect(html).not.toContain('ICU Beds');
+    expect(html).not.toContain('Provisional ICU count');
+    expect(html).not.toContain('intensive care monitoring');
+    expect(html).not.toContain('Scroll glides cleanly');
+    expect(html).not.toContain('editorial dissolve');
+    expect(html).toContain('077998 10077');
+    expect(html).toContain('112');
+    expect(html).toContain('href="/virtual-tour?mode=cinematic"');
+    expect(html).toContain('href="/virtual-tour?mode=interactive"');
+    expect(html).toContain('Watch Cinematic Film');
+    const normalizedHtml = html.replace(/%2F/gi, '/');
+    expect(normalizedHtml).toContain('opening/frame-001.webp');
+    expect(normalizedHtml).toContain('arrival/frame-024.webp');
+    expect(normalizedHtml).not.toContain('/images/architectural-preview/');
+    expect(html).not.toContain('WebGLRenderer');
     expect(html).not.toContain('JCPC+HM');
     expect(html.toLowerCase()).not.toContain('24-hour emergency');
     expect(html).toContain(HOSPITAL_CONFIG.contact.telHref);

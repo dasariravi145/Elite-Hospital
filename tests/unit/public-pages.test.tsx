@@ -410,8 +410,8 @@ describe('Patient Experiences, Online Consultations & Careers (/patient-experien
     expect(html.match(/<h1\b/g) ?? []).toHaveLength(1);
     expect(html).toContain('Shared perspectives on care and hospital visits.');
     expect(html).toContain('Individual patient experiences do not imply guaranteed clinical outcomes.');
-    expect(html).toContain('4.7/5');
-    expect(html).toContain('599');
+    expect(html).not.toContain('4.7/5');
+    expect(html).not.toContain('599 supplied');
     expect(html).toContain('Provisional');
     expect(html).toContain('No individual patient quotes are published yet');
 

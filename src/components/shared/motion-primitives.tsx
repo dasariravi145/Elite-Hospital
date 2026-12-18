@@ -1,7 +1,7 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { motion, MotionConfig } from 'motion/react';
+import { useRef, type ReactNode } from 'react';
+import { motion, MotionConfig, useScroll, useTransform } from 'motion/react';
 import {
   ELITE_EASE,
   IMAGE_REVEAL_TRANSITION,
@@ -96,5 +96,78 @@ export function SubtleTransitionPanel({
     >
       {children}
     </motion.div>
+  );
+}
+
+export interface CinematicScrollFrameProps {
+  children: ReactNode;
+  className?: string;
+}
+
+/**
+ * Scroll-linked GPU-composited architectural frame (transform + opacity only).
+ * Reversible on bidirectional scroll and falls back immediately under reduced motion.
+ */
+export function CinematicScrollFrame({
+  children,
+  className,
+}: CinematicScrollFrameProps) {
+  const prefersReduced = usePrefersReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const scale = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [0.975, 1, 1, 0.985]);
+  const y = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [18, 0, 0, -12]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.9, 1, 1, 0.92]);
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={containerRef} className={className}>
+      <motion.div style={{ scale, y, opacity, willChange: 'transform, opacity' }}>
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+export interface CinematicChapterRevealProps {
+  children: ReactNode;
+  className?: string;
+}
+
+/**
+ * Reversible scroll-scrubbed depth reveal for editorial chapters.
+ * Content remains readable on first paint and animates only GPU transforms/opacity.
+ */
+export function CinematicChapterReveal({
+  children,
+  className,
+}: CinematicChapterRevealProps) {
+  const prefersReduced = usePrefersReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start 95%', 'end 10%'],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 0.22, 0.85, 1], [14, 0, 0, -8]);
+  const opacity = useTransform(scrollYProgress, [0, 0.18, 0.88, 1], [0.92, 1, 1, 0.94]);
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={containerRef} className={className}>
+      <motion.div style={{ y, opacity, willChange: 'transform, opacity' }}>
+        {children}
+      </motion.div>
+    </div>
   );
 }

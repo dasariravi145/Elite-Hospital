@@ -294,8 +294,8 @@ export function AboutPageView() {
               }
               subtitle={
                 isTelugu
-                  ? 'పడకల సామర్థ్యం, ఐసీయూ, ఫార్మసీ, ఎక్స్-రే మరియు ఆసుపత్రి ఫోటో గ్యాలరీ వివరాలు.'
-                  : 'Review listed bed capacity, ICU guidance, pharmacy and X-ray support, or visit our photo gallery.'
+                  ? 'ఆసుపత్రి సందర్శన, అడ్మిషన్ సహాయం మరియు ప్రాంగణ చిత్రాల వివరాలు.'
+                  : 'Review inpatient guidance, reception support, or visit our campus gallery.'
               }
             />
 

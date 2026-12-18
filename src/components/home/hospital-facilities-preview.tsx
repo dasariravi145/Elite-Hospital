@@ -1,61 +1,53 @@
 'use client';
 
-import { ArrowRight, BedDouble, HeartPulse, Pill, Scan, ShieldAlert } from 'lucide-react';
+import { ArrowRight, BedDouble, Phone, Pill, Scan, ShieldAlert } from 'lucide-react';
 import { HOSPITAL_CONFIG } from '@/config/hospital';
 import { HOMEPAGE_COPY } from '@/content/homepage';
-import { getImageAssetById } from '@/content/images';
 import { useLanguage } from '@/hooks/use-language';
 import { NavigationAction } from '@/components/layout/navigation-action';
-import { FacilityImage } from '@/components/medical/medical-image';
+import { EditorialReveal } from '@/components/shared/motion-primitives';
+import { VerificationBadge } from '@/components/ui/badge';
 import { Container } from '@/components/ui/container';
-import { ImageLedFeature } from '@/components/ui/editorial';
 import { SectionHeading } from '@/components/ui/section-heading';
 
 /**
- * Section 09: Image-led hospital facilities overview displaying strictly supplied
- * hospital bed capacity, ICU count, Pharmacy, X-ray, and emergency assistance guidance.
+ * Scene 07 (Facilities Summary): Editorial hospital facilities ledger removing toy 3D
+ * ward imagery from the main homepage and labelling provisional intake listings honestly.
  */
 export function HospitalFacilitiesPreview() {
-  const { locale } = useLanguage();
+  const { locale, dict } = useLanguage();
   const isTelugu = locale === 'te';
-  const facilityAsset = getImageAssetById('img-icu-facilities');
 
   const facilityItems = [
     {
-      key: 'beds',
+      key: 'admission',
       icon: BedDouble,
       label: isTelugu
-        ? `${HOSPITAL_CONFIG.capacity.totalHospitalBeds.value} ఆసుపత్రి పడకలు`
-        : `${HOSPITAL_CONFIG.capacity.totalHospitalBeds.value} Hospital Beds`,
+        ? 'ఇన్‌పేషెంట్ అడ్మిషన్ & గదుల విచారణ'
+        : 'Inpatient Admission & Room Enquiry',
       detail: isTelugu
-        ? 'ఇన్‌పేషెంట్ సంరక్షణ పడకలు (తాత్కాలిక సమాచారం)'
-        : 'Listed inpatient bed capacity (provisional)',
+        ? 'ప్రస్తుత పడకల లభ్యత మరియు అడ్మిషన్ వివరాల కోసం రిసెప్షన్‌కు కాల్ చేయండి: 077998 10077'
+        : `Confirm current bed availability and admission guidance directly with reception on ${HOSPITAL_CONFIG.contact.primaryDisplay}`,
     },
     {
-      key: 'icu',
-      icon: HeartPulse,
-      label: isTelugu
-        ? `${HOSPITAL_CONFIG.capacity.icuBeds.value} ఐసీయూ పడకలు`
-        : `${HOSPITAL_CONFIG.capacity.icuBeds.value} ICU Beds`,
-      detail: isTelugu
-        ? 'ఇంటెన్సివ్ కేర్ యూనిట్ సామర్థ్యం (తాత్కాలిక సమాచారం)'
-        : 'Listed intensive care beds (provisional)',
-    },
-    {
-      key: 'pharmacy',
+      key: 'support-desk',
       icon: Pill,
-      label: isTelugu ? 'ఫార్మసీ సేవలు' : 'Pharmacy',
+      label: isTelugu
+        ? 'డయాగ్నోస్టిక్స్ & మందుల విభాగ విచారణ'
+        : 'Diagnostics & Medicine Enquiry Desk',
       detail: isTelugu
-        ? 'ఆసుపత్రి ప్రాంగణంలో మందుల విభాగం'
-        : 'On-campus medicine dispensing for patients',
+        ? 'ప్రస్తుత సేవా వేళలు మరియు లభ్యత కోసం సందర్శనకు ముందు 077998 10077 లో నిర్ధారించుకోండి'
+        : `Contact reception on ${HOSPITAL_CONFIG.contact.primaryDisplay} prior to visiting to confirm available on-campus services and timings`,
     },
     {
-      key: 'xray',
+      key: 'specialities',
       icon: Scan,
-      label: isTelugu ? 'ఎక్స్-రే సేవలు' : 'X-ray Services',
+      label: isTelugu
+        ? 'నిపుణుల ఓపీడీ సంప్రదింపు'
+        : 'Specialist Outpatient Care',
       detail: isTelugu
-        ? 'ప్రాంగణంలో ఎక్స్-రే పరీక్షా సదుపాయం'
-        : 'On-site diagnostic radiographic imaging',
+        ? 'రెడ్డి అండ్ రెడ్డిస్ కాలనీ, తిరుపతి ప్రాంగణంలో 8 ప్రధాన వైద్య విభాగాలు'
+        : "8 medical and surgical departments at Reddy and Reddy's Colony, Tirupati",
     },
     {
       key: 'emergency',
@@ -71,21 +63,36 @@ export function HospitalFacilitiesPreview() {
     <section
       id="hospital-facilities"
       aria-labelledby="facilities-heading"
-      className="border-b border-border-hairline bg-clinical-white py-8 sm:py-12 lg:py-16"
+      className="border-b border-border-hairline bg-clinical-white py-10 sm:py-14 lg:py-18"
     >
       <Container>
-        <ImageLedFeature
-          media={
-            facilityAsset ? (
-              <FacilityImage
-                asset={facilityAsset}
-                locale={locale}
-                sizes="(max-width: 1024px) 100vw, 52vw"
+        <EditorialReveal>
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-5 rounded-panel border border-border-hairline bg-ivory-brand p-6 sm:p-8 lg:col-span-5">
+              <VerificationBadge
+                status="provisional"
+                provisionalLabel={dict.common.provisionalBadge}
               />
-            ) : null
-          }
-          content={
-            <div className="flex flex-col gap-5">
+              <h3 className="font-heading text-title-md font-semibold text-navy-brand">
+                {isTelugu
+                  ? 'సౌకర్యాల ప్రత్యక్ష నిర్ధారణ మార్గదర్శి'
+                  : 'Confirm live service hours before visiting'}
+              </h3>
+              <p className="text-body-sm text-ink-secondary">
+                {isTelugu
+                  ? 'నిర్ధారిత అంతర్గత ఛాయాచిత్రాలు అందుబాటులోకి వచ్చే వరకు ప్రాంగణ సేవల వివరాలు పారదర్శక సూచనగా మాత్రమే చూపబడ్డాయి. ప్రస్తుత సేవా వేళల కోసం దయచేసి రిసెప్షన్‌కు కాల్ చేయండి.'
+                  : 'Supplied facility items are displayed clearly as provisional listings rather than guaranteed round-the-clock live service feeds. Please confirm current hours with Tirupati reception directly.'}
+              </p>
+              <a
+                href={HOSPITAL_CONFIG.contact.telHref}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-editorial bg-emerald-brand px-5 py-2.5 text-body-sm font-semibold text-clinical-white transition-colors hover:bg-emerald-deep"
+              >
+                <Phone className="h-4 w-4 text-gold-brand" aria-hidden="true" />
+                <span>{HOSPITAL_CONFIG.contact.primaryDisplay}</span>
+              </a>
+            </div>
+
+            <div className="flex flex-col gap-5 lg:col-span-7">
               <SectionHeading
                 headingId="facilities-heading"
                 eyebrow={HOMEPAGE_COPY.facilities.eyebrow[locale]}
@@ -132,8 +139,8 @@ export function HospitalFacilitiesPreview() {
                 </NavigationAction>
               </div>
             </div>
-          }
-        />
+          </div>
+        </EditorialReveal>
       </Container>
     </section>
   );

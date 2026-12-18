@@ -114,9 +114,14 @@ export function HospitalContactPanel({ locale = 'en' }: { locale?: Locale }) {
           <Clock className="h-4 w-4 shrink-0 text-emerald-brand" aria-hidden="true" />
           <p>
             {HOSPITAL_CONFIG.opdSchedule.operatingDays[locale]} ·{' '}
-            {HOSPITAL_CONFIG.opdSchedule.sessions
-              .map((s) => s.displayRange[locale])
-              .join(' & ')}
+            {HOSPITAL_CONFIG.opdSchedule.verification.verificationStatus ===
+            'verified'
+              ? HOSPITAL_CONFIG.opdSchedule.sessions
+                  .map((s) => s.displayRange[locale])
+                  .join(' & ')
+              : locale === 'te'
+                ? 'వేళలను రిసెప్షన్‌లో నిర్ధారించుకోండి'
+                : 'Confirm timings with reception'}
           </p>
         </div>
 

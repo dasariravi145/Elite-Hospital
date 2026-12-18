@@ -17,22 +17,30 @@ export function FooterTimings() {
         {opdSchedule.operatingDays[locale]}
       </p>
 
-      <ul className="mt-2 space-y-1.5 text-body-sm text-ivory-brand/90">
-        {opdSchedule.sessions.map((session) => (
-          <li key={session.id}>
-            <span className="font-medium text-clinical-white">
-              {session.id === 'morning'
-                ? locale === 'te'
-                  ? 'ఉదయం: '
-                  : 'Morning: '
-                : locale === 'te'
-                  ? 'సాయంత్రం: '
-                  : 'Evening: '}
-            </span>
-            <span>{session.displayRange[locale]}</span>
-          </li>
-        ))}
-      </ul>
+      {opdSchedule.verification.verificationStatus === 'verified' ? (
+        <ul className="mt-2 space-y-1.5 text-body-sm text-ivory-brand/90">
+          {opdSchedule.sessions.map((session) => (
+            <li key={session.id}>
+              <span className="font-medium text-clinical-white">
+                {session.id === 'morning'
+                  ? locale === 'te'
+                    ? 'ఉదయం: '
+                    : 'Morning: '
+                  : locale === 'te'
+                    ? 'సాయంత్రం: '
+                    : 'Evening: '}
+              </span>
+              <span>{session.displayRange[locale]}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2 text-body-sm text-ivory-brand/90">
+          {locale === 'te'
+            ? 'సంప్రదింపు వేళల కోసం 077998 10077 వద్ద రిసెప్షన్‌లో నిర్ధారించుకోండి.'
+            : 'Please confirm current OPD timings with reception on 077998 10077.'}
+        </p>
+      )}
 
       <p className="mt-3 text-caption text-ivory-brand/75">
         {dict.opd.consultantDisclaimer}

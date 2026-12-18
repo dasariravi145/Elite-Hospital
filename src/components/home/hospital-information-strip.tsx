@@ -16,7 +16,11 @@ export function HospitalInformationStrip() {
       className="border-b border-border-hairline bg-clinical-white py-8 sm:py-10"
     >
       <Container>
-        <HospitalStatisticsStrip locale={locale} includeSuppliedGoogleListing />
+        <HospitalStatisticsStrip
+          locale={locale}
+          includeSuppliedGoogleListing
+          excludeIcuCapacity
+        />
       </Container>
     </section>
   );

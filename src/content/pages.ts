@@ -209,18 +209,18 @@ export const FACILITIES_PAGE_CONTENT = {
       te: 'ఇంటెన్సివ్ కేర్ (ICU) సమాచారం.',
     },
     body: {
-      en: `Elite Hospital has ${HOSPITAL_CONFIG.capacity.icuBeds.value} ICU beds listed in its facility profile (provisional pending management confirmation). Current ICU bed availability and clinical admission clearance must be confirmed directly with the hospital team before patient transfer.`,
-      te: `ఎలైట్ హాస్పిటల్ లో ${HOSPITAL_CONFIG.capacity.icuBeds.value} ఐసీయూ పడకలు జాబితా చేయబడ్డాయి (తాత్కాలిక సమాచారం). ప్రస్తుత ఐసీయూ లభ్యత మరియు అడ్మిషన్ కోసం రోగిని తీసుకువచ్చే ముందు ఆసుపత్రిని సంప్రదించాలి.`,
+      en: `Current ICU availability and clinical admission clearance must always be confirmed directly with the Elite Hospital reception team at ${HOSPITAL_CONFIG.contact.primaryDisplay} before patient transfer.`,
+      te: `ప్రస్తుత ఐసీయూ లభ్యత మరియు అడ్మిషన్ వివరాలను రోగిని తీసుకువచ్చే ముందు ${HOSPITAL_CONFIG.contact.primaryDisplay} వద్ద రిసెప్షన్‌తో నేరుగా నిర్ధారించుకోవాలి.`,
     },
   },
   pharmacy: {
     heading: {
-      en: 'Pharmacy',
-      te: 'ఫార్మసీ (మందుల విభాగం)',
+      en: 'Pharmacy Enquiries',
+      te: 'ఫార్మసీ విచారణ',
     },
     intro: {
-      en: 'Pharmacy services are listed on campus at Elite Hospital, Tirupati. Please contact hospital reception to confirm current pharmacy timings and medicine stock enquiries.',
-      te: 'ఎలైట్ హాస్పిటల్ ప్రాంగణంలో ఫార్మసీ సేవలు జాబితాలో ఉన్నాయి. పని వేళలు మరియు మందుల లభ్యత కోసం రిసెప్షన్‌ను సంప్రదించండి.',
+      en: 'Please contact Elite Hospital reception directly before visiting to confirm current pharmacy counter timings and specific medicine availability.',
+      te: 'ఫార్మసీ పని వేళలు మరియు మందుల లభ్యతను సందర్శనకు ముందు ఎలైట్ హాస్పిటల్ రిసెప్షన్‌లో నిర్ధారించుకోండి.',
     },
     topics: [
       { en: 'Pharmacy counter availability and current operating hours', te: 'ఫార్మసీ వేళలు మరియు లభ్యత' },
@@ -230,12 +230,12 @@ export const FACILITIES_PAGE_CONTENT = {
   },
   xray: {
     heading: {
-      en: 'X-ray',
-      te: 'ఎక్స్-రే సేవలు',
+      en: 'X-ray & Imaging Enquiries',
+      te: 'ఎక్స్-రే విచారణ',
     },
     intro: {
-      en: 'X-ray services are listed at Elite Hospital, Tirupati. Contact our reception desk to verify timing, consultant referral requirements, and reporting turnaround.',
-      te: 'తిరుపతి ఎలైట్ హాస్పిటల్ లో ఎక్స్-రే సేవలు జాబితాలో ఉన్నాయి. సమయాలు, వైద్యుల సూచన మరియు రిపోర్టుల వివరాల కోసం రిసెప్షన్‌కు కాల్ చేయండి.',
+      en: 'Contact our Tirupati reception desk to confirm current diagnostic X-ray availability, timing, consultant referral requirements, and reporting turnaround.',
+      te: 'ఎక్స్-రే సేవల లభ్యత, సమయాలు, వైద్యుల సూచన మరియు రిపోర్టుల వివరాల కోసం సందర్శనకు ముందు రిసెప్షన్‌కు కాల్ చేయండి.',
     },
     topics: [
       { en: 'X-ray service availability and daily timings', te: 'ఎక్స్-రే విభాగ వేళలు' },
@@ -298,30 +298,30 @@ export const FACILITIES_PAGE_CONTENT = {
         te: 'ప్రస్తుత పడకల లభ్యతను ఎలా తెలుసుకోవచ్చు?',
       },
       answer: {
-        en: `While ${HOSPITAL_CONFIG.capacity.totalHospitalBeds.value} hospital beds are listed in the facility profile (provisional), current bed availability is not displayed online and must be confirmed directly by calling ${HOSPITAL_CONFIG.contact.primaryDisplay}.`,
-        te: `మొత్తం ${HOSPITAL_CONFIG.capacity.totalHospitalBeds.value} పడకలు జాబితాలో ఉన్నప్పటికీ, ప్రస్తుత లభ్యత కోసం ${HOSPITAL_CONFIG.contact.primaryDisplay} కు కాల్ చేసి తెలుసుకోవాలి.`,
+        en: `Current inpatient bed availability is confirmed directly by Elite Hospital reception rather than displayed live online. Please call ${HOSPITAL_CONFIG.contact.primaryDisplay} before travelling.`,
+        te: `ప్రస్తుత ఇన్‌పేషెంట్ పడకల లభ్యత ఆన్‌లైన్‌లో చూపబడదు; దయచేసి ${HOSPITAL_CONFIG.contact.primaryDisplay} కు కాల్ చేసి తెలుసుకోండి.`,
       },
     },
     {
       id: 'fac-pharmacy',
       question: {
-        en: 'Is pharmacy service listed at Elite Hospital?',
-        te: 'ఎలైట్ హాస్పిటల్ లో ఫార్మసీ సేవ అందుబాటులో ఉందా?',
+        en: 'How can I confirm pharmacy service availability at Elite Hospital?',
+        te: 'ఎలైట్ హాస్పిటల్ లో ఫార్మసీ సేవల గురించి ఎలా నిర్ధారించుకోవాలి?',
       },
       answer: {
-        en: `Yes, Pharmacy is listed among Elite Hospital’s on-campus services. Please call ${HOSPITAL_CONFIG.contact.primaryDisplay} to confirm current counter hours and specific medicine availability.`,
-        te: `అవును, ఫార్మసీ ఆసుపత్రి సేవల జాబితాలో ఉంది. సమయాలు మరియు మందుల లభ్యత కోసం ${HOSPITAL_CONFIG.contact.primaryDisplay} కు కాల్ చేయండి.`,
+        en: `Please call Elite Hospital reception on ${HOSPITAL_CONFIG.contact.primaryDisplay} prior to your visit to verify current medicine-counter availability, operating hours, and prescription fulfilment.`,
+        te: `ఫార్మసీ వేళలు మరియు నిర్దిష్ట మందుల లభ్యత కోసం దయచేసి ${HOSPITAL_CONFIG.contact.primaryDisplay} వద్ద రిసెప్షన్‌ను సంప్రదించండి.`,
       },
     },
     {
       id: 'fac-xray',
       question: {
-        en: 'Is X-ray service listed at Elite Hospital?',
-        te: 'ఎలైట్ హాస్పిటల్ లో ఎక్స్-రే సేవ ఉందా?',
+        en: 'How can I confirm X-ray availability and timings?',
+        te: 'ఎక్స్-రే సేవల లభ్యత మరియు సమయాలను ఎలా తెలుసుకోవాలి?',
       },
       answer: {
-        en: `Yes, X-ray is listed among Elite Hospital’s services. Contact reception at ${HOSPITAL_CONFIG.contact.primaryDisplay} to confirm timings, referral requirements, and charges.`,
-        te: `అవును, ఎక్స్-రే సేవ ఆసుపత్రి జాబితాలో ఉంది. సమయాలు మరియు వివరాల కోసం ${HOSPITAL_CONFIG.contact.primaryDisplay} ను సంప్రదించండి.`,
+        en: `Contact reception at ${HOSPITAL_CONFIG.contact.primaryDisplay} to confirm current X-ray availability, timings, consultant referral requirements, and applicable charges.`,
+        te: `ప్రస్తుత ఎక్స్-రే సేవల లభ్యత, సమయాలు మరియు వివరాల కోసం దయచేసి ${HOSPITAL_CONFIG.contact.primaryDisplay} ను సంప్రదించండి.`,
       },
     },
     {
@@ -331,19 +331,19 @@ export const FACILITIES_PAGE_CONTENT = {
         te: 'ఐసీయూ లభ్యతను ఎలా నిర్ధారించుకోవాలి?',
       },
       answer: {
-        en: `Although ${HOSPITAL_CONFIG.capacity.icuBeds.value} ICU beds are listed in the hospital profile (provisional), ICU admission and current bed availability must always be verified directly with the hospital team on ${HOSPITAL_CONFIG.contact.primaryDisplay} before transfer.`,
-        te: `ఆసుపత్రి వివరాలలో ${HOSPITAL_CONFIG.capacity.icuBeds.value} ఐసీయూ పడకలు ఉన్నాయి. రోగిని తీసుకువచ్చే ముందు ${HOSPITAL_CONFIG.contact.primaryDisplay} లో ఐసీయూ లభ్యతను తప్పనిసరిగా నిర్ధారించుకోండి.`,
+        en: `Critical care admission and current ICU bed availability must always be verified directly with our hospital team on ${HOSPITAL_CONFIG.contact.primaryDisplay} prior to transfer.`,
+        te: `రోగిని తీసుకువచ్చే ముందు ${HOSPITAL_CONFIG.contact.primaryDisplay} లో ఐసీయూ లభ్యతను తప్పనిసరిగా నిర్ధారించుకోండి.`,
       },
     },
     {
       id: 'fac-visiting',
       question: {
-        en: 'What are the hospital visiting hours?',
-        te: 'సందర్శకుల వేళలు ఏమిటి?',
+        en: 'What are the hospital visiting and OPD consultation hours?',
+        te: 'సందర్శకుల మరియు ఓపీడీ వేళలు ఏమిటి?',
       },
       answer: {
-        en: `General OPD operates Monday to Saturday (Morning 9:30 AM – 1:30 PM, Evening 4:00 PM – 7:30 PM, provisional). Inpatient visiting hours are confirmed directly by reception at ${HOSPITAL_CONFIG.contact.primaryDisplay}.`,
-        te: `ఇన్‌పేషెంట్ సందర్శకుల వేళలు మరియు నియమాలను తెలుసుకోవడానికి దయచేసి ${HOSPITAL_CONFIG.contact.primaryDisplay} వద్ద రిసెప్షన్‌ను సంప్రదించండి.`,
+        en: `Please call reception at ${HOSPITAL_CONFIG.contact.primaryDisplay} to confirm current Monday to Saturday OPD timings and inpatient visiting hours before travelling.`,
+        te: `ప్రస్తుత ఓపీడీ మరియు ఇన్‌పేషెంట్ సందర్శకుల వేళలను తెలుసుకోవడానికి దయచేసి ${HOSPITAL_CONFIG.contact.primaryDisplay} వద్ద రిసెప్షన్‌ను సంప్రదించండి.`,
       },
     },
     {
